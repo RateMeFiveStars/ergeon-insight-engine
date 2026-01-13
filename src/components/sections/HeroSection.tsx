@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, Star, Shield, Clock, Award } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star, Shield, Clock, Award, Calculator, Hammer, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import banner1 from "@/assets/hero/banner-1.jpg";
@@ -39,22 +39,29 @@ const trustBadges = [
   },
   {
     icon: Clock,
-    value: "15+",
-    label: "Years Experience",
-    subLabel: "Since 2021",
+    value: "8hrs",
+    label: "Fast Install",
+    subLabel: "Same-Day",
   },
   {
     icon: Award,
-    value: "8hrs",
-    label: "Fast Install",
-    subLabel: "Same-Day Service",
+    value: "15+",
+    label: "Years Exp",
+    subLabel: "Since 2021",
   },
   {
     icon: Shield,
     value: "100%",
-    label: "Licensed & Insured",
+    label: "Insured",
     subLabel: "Lifetime Warranty",
   },
+];
+
+const processSteps = [
+  { icon: Calculator, label: "Instant Estimate", step: "1" },
+  { icon: CheckCircle, label: "Site Check", step: "2" },
+  { icon: Hammer, label: "Installation", step: "3" },
+  { icon: Shield, label: "Warranty", step: "4" },
 ];
 
 export const HeroSection = () => {
@@ -88,7 +95,6 @@ export const HeroSection = () => {
             index === currentSlide ? "opacity-100 scale-100" : "opacity-0 scale-105"
           }`}
         >
-          {/* Background Image with subtle zoom animation */}
           <div
             className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-[6000ms] ease-out ${
               index === currentSlide ? "scale-105" : "scale-100"
@@ -97,7 +103,6 @@ export const HeroSection = () => {
               backgroundImage: `url('${slide.image}')`,
             }}
           />
-          {/* Refined gradient overlay - preserves center, darkens edges for readability */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_hsl(var(--wood-stain)/0.6)_100%)]" />
           <div className="absolute inset-0 bg-gradient-to-b from-wood-stain/50 via-transparent to-wood-stain/95" />
         </div>
@@ -109,93 +114,109 @@ export const HeroSection = () => {
       {/* Main Content Area - Vertically Centered */}
       <div className="flex-1 flex items-center relative z-20">
         <div className="container-custom w-full">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-12">
             {/* Left - Main Hero Content */}
             <div className="lg:max-w-xl">
-              {/* Rating Badge */}
-              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full pl-1.5 pr-3 py-1 border border-white/20 mb-6">
-                <div className="flex items-center gap-0.5 bg-primary rounded-full px-2 py-0.5">
+              {/* Rating Badge - Trust Signal Above Fold */}
+              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full pl-1.5 pr-4 py-1.5 border border-white/20 mb-6">
+                <div className="flex items-center gap-0.5 bg-primary rounded-full px-2.5 py-1">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-2.5 h-2.5 text-primary-foreground fill-primary-foreground" />
+                    <Star key={i} className="w-3 h-3 text-primary-foreground fill-primary-foreground" />
                   ))}
                 </div>
-                <span className="text-white font-medium text-xs">4.8/5 from 100+ reviews</span>
+                <span className="text-white font-medium text-sm">4.8/5 from 100+ reviews</span>
               </div>
 
-              {/* Headline */}
+              {/* Headline - Clear Value Prop */}
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-4">
-                Wood Fence
+                Toronto's Wood Fence
                 <br />
                 <span className="text-primary">Specialists</span>
               </h1>
               
-              <p className="text-xl md:text-2xl text-white/90 font-medium mb-2">
-                Toronto & GTA
+              <p className="text-xl md:text-2xl text-white/90 font-medium mb-3">
+                Privacy · Curb Appeal · Durability
               </p>
               
-              <p className="text-base text-white/70 mb-8 max-w-md">
-                Transparent pricing · Same-day installation · Lifetime warranty
-              </p>
+              {/* Key Benefits */}
+              <ul className="text-base text-white/80 mb-8 space-y-1">
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                  Transparent pricing · No hidden fees
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                  Same-day installation · 8 hours or less
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                  Lifetime warranty on workmanship
+                </li>
+              </ul>
               
-              {/* CTA Buttons */}
+              {/* CTA Hierarchy - Primary: Get Quote, Secondary: Call */}
               <div className="flex flex-col sm:flex-row gap-3">
-                <Button className="h-14 px-8 bg-primary hover:bg-primary-dark text-primary-foreground font-semibold text-base rounded-xl shadow-xl shadow-primary/25 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-300">
-                  Get Free Quote
+                <Button className="h-14 px-8 bg-primary hover:bg-primary-dark text-primary-foreground font-semibold text-lg rounded-xl shadow-xl shadow-primary/25 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-300 group">
+                  <Calculator className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+                  Get Instant Quote
                 </Button>
                 <a
                   href="tel:+16474174805"
                   className="h-14 px-6 bg-white/10 backdrop-blur-sm border border-white/25 rounded-xl flex items-center justify-center gap-3 text-white hover:bg-white/20 transition-all group"
                 >
-                  <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center group-hover:bg-primary transition-colors">
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <div className="w-9 h-9 bg-green-500 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
                     </svg>
                   </div>
                   <span className="font-semibold">647-417-4805</span>
                 </a>
               </div>
+
+              {/* Response Time Badge */}
+              <div className="mt-4 inline-flex items-center gap-2 text-white/60 text-sm">
+                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                Quotes in under 2 minutes · Response in 24h
+              </div>
             </div>
 
-            {/* Right - Persona Card (Desktop) */}
+            {/* Right - Process Steps Card (Desktop) */}
             <div className="hidden lg:block">
               <div className="bg-white/10 backdrop-blur-md rounded-3xl p-6 border border-white/20 shadow-2xl max-w-sm">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/30">
-                    {currentSlide === 0 && <Shield className="w-7 h-7 text-primary-foreground" />}
-                    {currentSlide === 1 && <Award className="w-7 h-7 text-primary-foreground" />}
-                    {currentSlide === 2 && <Star className="w-7 h-7 text-primary-foreground" />}
-                  </div>
-                  <div>
-                    <span className="text-primary font-semibold text-xs uppercase tracking-wider">
-                      {heroSlides[currentSlide].persona}
-                    </span>
-                    <h3 className="text-xl font-bold text-white">
-                      {heroSlides[currentSlide].tagline}
-                    </h3>
-                  </div>
-                </div>
-                <p className="text-white/70 text-sm mb-5">
-                  {heroSlides[currentSlide].description}
-                </p>
-                {/* Progress Indicators */}
-                <div className="flex gap-2">
-                  {heroSlides.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => handleSlideChange(index)}
-                      className="flex-1 h-1.5 rounded-full overflow-hidden bg-white/20 hover:bg-white/30 transition-colors"
-                      aria-label={`Go to slide ${index + 1}`}
-                    >
-                      <div
-                        className={`h-full bg-primary rounded-full transition-all duration-300 ${
-                          index === currentSlide ? "w-full" : index < currentSlide ? "w-full opacity-40" : "w-0"
-                        }`}
-                        style={{
-                          animation: index === currentSlide ? "progress 6s linear" : "none",
-                        }}
-                      />
-                    </button>
+                <h3 className="text-lg font-bold text-white mb-5 text-center">
+                  Our Simple 4-Step Process
+                </h3>
+                
+                {/* Process Steps */}
+                <div className="space-y-3">
+                  {processSteps.map((step, index) => (
+                    <div key={step.label} className="flex items-center gap-4">
+                      <div className="relative">
+                        <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center">
+                          <step.icon className="w-6 h-6 text-primary" />
+                        </div>
+                        <span className="absolute -top-1 -right-1 w-5 h-5 bg-primary rounded-full flex items-center justify-center text-[10px] text-white font-bold">
+                          {step.step}
+                        </span>
+                      </div>
+                      <div className="flex-1">
+                        <span className="text-white font-medium">{step.label}</span>
+                      </div>
+                      {index < processSteps.length - 1 && (
+                        <div className="w-px h-4 bg-white/20 absolute left-6 translate-y-full" />
+                      )}
+                    </div>
                   ))}
+                </div>
+
+                {/* Mini CTA */}
+                <div className="mt-6 pt-5 border-t border-white/10">
+                  <p className="text-white/70 text-sm text-center mb-3">
+                    Get your estimate in under 2 minutes
+                  </p>
+                  <Button className="w-full h-12 bg-primary hover:bg-primary-dark text-primary-foreground font-semibold rounded-xl">
+                    Start Free Quote
+                  </Button>
                 </div>
               </div>
             </div>
@@ -203,19 +224,40 @@ export const HeroSection = () => {
         </div>
       </div>
 
+      {/* Mobile Process Steps - Visible on Mobile */}
+      <div className="lg:hidden relative z-20 px-4 mb-4">
+        <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+          <div className="grid grid-cols-4 gap-2">
+            {processSteps.map((step) => (
+              <div key={step.label} className="text-center">
+                <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center mx-auto mb-1.5 relative">
+                  <step.icon className="w-5 h-5 text-primary" />
+                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-primary rounded-full flex items-center justify-center text-[8px] text-white font-bold">
+                    {step.step}
+                  </span>
+                </div>
+                <span className="text-white/80 text-[10px] font-medium leading-tight block">
+                  {step.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Bottom Trust Bar */}
-      <div className="relative z-20 pb-6 md:pb-10 pt-8">
+      <div className="relative z-20 pb-6 md:pb-10 pt-4">
         <div className="container-custom">
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl border border-white/15 px-6 py-5">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-6">
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl border border-white/15 px-4 md:px-6 py-4 md:py-5">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               {trustBadges.map((badge, index) => (
                 <div key={index} className="flex items-center gap-3">
-                  <div className="w-11 h-11 bg-primary/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 md:w-11 md:h-11 bg-primary/20 rounded-xl flex items-center justify-center flex-shrink-0">
                     <badge.icon className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <div className="text-xl font-bold text-white leading-none">{badge.value}</div>
-                    <div className="text-white/60 text-xs mt-0.5">{badge.label}</div>
+                    <div className="text-lg md:text-xl font-bold text-white leading-none">{badge.value}</div>
+                    <div className="text-white/60 text-[10px] md:text-xs mt-0.5">{badge.label}</div>
                   </div>
                 </div>
               ))}
@@ -224,9 +266,8 @@ export const HeroSection = () => {
         </div>
       </div>
 
-      {/* Slide Navigation & Indicators - Centered Bottom */}
-      <div className="absolute bottom-[120px] md:bottom-[140px] left-1/2 -translate-x-1/2 z-30 flex items-center gap-4">
-        {/* Prev Button */}
+      {/* Slide Navigation - Centered Bottom */}
+      <div className="absolute bottom-[100px] md:bottom-[140px] left-1/2 -translate-x-1/2 z-30 flex items-center gap-4">
         <button
           onClick={prevSlide}
           disabled={isTransitioning}
@@ -238,7 +279,6 @@ export const HeroSection = () => {
           </div>
         </button>
         
-        {/* Slide Indicators */}
         <div className="flex items-center gap-2">
           {heroSlides.map((_, index) => (
             <button
@@ -254,7 +294,6 @@ export const HeroSection = () => {
           ))}
         </div>
         
-        {/* Next Button */}
         <button
           onClick={nextSlide}
           disabled={isTransitioning}

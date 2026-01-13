@@ -1,4 +1,4 @@
-import { Phone, ArrowRight } from "lucide-react";
+import { Phone, ArrowRight, Calculator, Clock, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const CTASection = () => {
@@ -10,55 +10,59 @@ export const CTASection = () => {
 
       <div className="container-custom relative z-10">
         <div className="max-w-3xl mx-auto text-center">
+          {/* Urgency Badge */}
+          <div className="inline-flex items-center gap-2 bg-primary-foreground/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-primary-foreground/20">
+            <Clock className="w-4 h-4 text-primary-foreground" />
+            <span className="text-primary-foreground/90 text-sm font-medium">
+              Free quotes · Response in 24 hours
+            </span>
+          </div>
+
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-6">
             Ready to Transform Your Property?
           </h2>
           <p className="text-primary-foreground/80 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
-            Get your free, no-obligation quote today. Our fence experts are ready
+            Get your free, no-obligation quote in under 2 minutes. Our fence experts are ready
             to help you find the perfect solution for your home.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
             <Button
               size="lg"
-              className="bg-background text-foreground hover:bg-secondary font-semibold px-8 py-6 text-lg"
+              className="bg-background text-foreground hover:bg-secondary font-semibold px-8 py-6 text-lg h-auto group"
             >
+              <Calculator className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
               Get Free Quote
-              <ArrowRight className="w-5 h-5 ml-2" />
+              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
             <a
               href="tel:+16474174805"
-              className="inline-flex items-center gap-3 text-primary-foreground font-semibold hover:text-primary-foreground/80 transition-colors"
+              className="inline-flex items-center gap-3 text-primary-foreground font-semibold hover:text-primary-foreground/80 transition-colors group"
             >
-              <div className="w-12 h-12 bg-primary-foreground/20 rounded-full flex items-center justify-center">
-                <Phone className="w-5 h-5" />
+              <div className="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                <Phone className="w-6 h-6 text-white" />
               </div>
               <div className="text-left">
                 <div className="text-sm text-primary-foreground/70">Call Us Now</div>
-                <div className="text-lg">647-417-4805</div>
+                <div className="text-xl">647-417-4805</div>
               </div>
             </a>
           </div>
 
           {/* Trust Badges */}
-          <div className="flex flex-wrap justify-center gap-6 mt-10 text-primary-foreground/70 text-sm">
+          <div className="flex flex-wrap justify-center gap-6 text-primary-foreground/70 text-sm">
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-              </svg>
+              <Shield className="w-5 h-5 text-primary-foreground/50" />
               Free Estimates
             </div>
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-              </svg>
+              <Shield className="w-5 h-5 text-primary-foreground/50" />
               No Obligation
             </div>
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-              </svg>
-              Response in 24h
+              <Shield className="w-5 h-5 text-primary-foreground/50" />
+              Lifetime Warranty
             </div>
           </div>
         </div>
