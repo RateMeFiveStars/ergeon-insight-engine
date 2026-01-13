@@ -4,6 +4,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import WoodFences from "./pages/WoodFences";
+import Gates from "./pages/Gates";
+import ServiceAreas from "./pages/ServiceAreas";
+import FenceGuides from "./pages/FenceGuides";
+import Projects from "./pages/Projects";
+import OurEdge from "./pages/OurEdge";
+import About from "./pages/About";
+import Blog from "./pages/Blog";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -16,7 +24,24 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/wood-fences" element={<WoodFences />} />
+          <Route path="/wood-fences/:style" element={<WoodFences />} />
+          <Route path="/gates" element={<Gates />} />
+          <Route path="/gates/:type" element={<Gates />} />
+          <Route path="/service-areas" element={<ServiceAreas />} />
+          <Route path="/service-areas/:city" element={<ServiceAreas />} />
+          <Route path="/fence-guides" element={<FenceGuides />} />
+          <Route path="/fence-guides/:category" element={<FenceGuides />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/our-edge" element={<OurEdge />} />
+          <Route path="/our-edge/:section" element={<OurEdge />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/about/:section" element={<About />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<Blog />} />
+          {/* Legacy routes redirect */}
+          <Route path="/learning-hub" element={<FenceGuides />} />
+          <Route path="/learning-hub/:category" element={<FenceGuides />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
