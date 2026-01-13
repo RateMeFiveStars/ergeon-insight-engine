@@ -70,10 +70,12 @@ export const PageHero = ({
             </p>
           )}
           {showCTA && (
-            <Button className="bg-primary hover:bg-primary-dark text-primary-foreground font-semibold px-6 h-12">
-              <Calculator className="w-5 h-5 mr-2" />
-              Get Free Quote
-            </Button>
+            <Link to="/get-quote">
+              <Button className="bg-primary hover:bg-primary-dark text-primary-foreground font-semibold px-6 h-12">
+                <Calculator className="w-5 h-5 mr-2" />
+                Get Free Quote
+              </Button>
+            </Link>
           )}
         </div>
       </div>

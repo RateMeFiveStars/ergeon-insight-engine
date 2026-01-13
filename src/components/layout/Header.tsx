@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Phone, Menu, X, ChevronDown, Calculator, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.png";
@@ -175,10 +175,12 @@ export const Header = () => {
               </div>
               <span className="hidden xl:inline">647-417-4805</span>
             </a>
-            <Button className="bg-primary hover:bg-primary-dark text-primary-foreground font-semibold px-5 h-11">
-              <Calculator className="w-4 h-4 mr-2" />
-              Get Instant Quote
-            </Button>
+            <Link to="/get-quote">
+              <Button className="bg-primary hover:bg-primary-dark text-primary-foreground font-semibold px-5 h-11">
+                <Calculator className="w-4 h-4 mr-2" />
+                Get Instant Quote
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -250,10 +252,12 @@ export const Header = () => {
               
               {/* Mobile CTA */}
               <div className="pt-4 space-y-3">
-                <Button className="w-full h-12 bg-primary hover:bg-primary-dark text-primary-foreground font-semibold">
-                  <Calculator className="w-5 h-5 mr-2" />
-                  Get Instant Quote
-                </Button>
+                <Link to="/get-quote" onClick={() => setMobileMenuOpen(false)}>
+                  <Button className="w-full h-12 bg-primary hover:bg-primary-dark text-primary-foreground font-semibold">
+                    <Calculator className="w-5 h-5 mr-2" />
+                    Get Instant Quote
+                  </Button>
+                </Link>
                 <p className="text-center text-sm text-muted-foreground">
                   Free estimate in under 2 minutes
                 </p>
@@ -273,10 +277,12 @@ export const Header = () => {
             <Phone className="w-5 h-5" />
             Call Now
           </a>
-          <Button className="flex-1 h-12 bg-primary hover:bg-primary-dark text-primary-foreground font-semibold rounded-xl">
-            <Calculator className="w-5 h-5 mr-2" />
-            Free Quote
-          </Button>
+          <Link to="/get-quote" className="flex-1">
+            <Button className="w-full h-12 bg-primary hover:bg-primary-dark text-primary-foreground font-semibold rounded-xl">
+              <Calculator className="w-5 h-5 mr-2" />
+              Free Quote
+            </Button>
+          </Link>
         </div>
       </div>
     </header>
