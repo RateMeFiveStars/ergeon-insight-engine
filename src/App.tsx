@@ -12,6 +12,7 @@ import Projects from "./pages/Projects";
 import OurEdge from "./pages/OurEdge";
 import About from "./pages/About";
 import Blog from "./pages/Blog";
+import Estimator from "./pages/Estimator";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,8 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/get-quote" element={<Estimator />} />
+          <Route path="/estimator" element={<Estimator />} />
           <Route path="/wood-fences" element={<WoodFences />} />
           <Route path="/wood-fences/:style" element={<WoodFences />} />
           <Route path="/gates" element={<Gates />} />

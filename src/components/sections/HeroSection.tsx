@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Star, Shield, Clock, Award, Calculator, Hammer, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -156,10 +157,12 @@ export const HeroSection = () => {
               
               {/* CTA Hierarchy - Primary: Get Quote, Secondary: Call */}
               <div className="flex flex-col sm:flex-row gap-3">
-                <Button className="h-14 px-8 bg-primary hover:bg-primary-dark text-primary-foreground font-semibold text-lg rounded-xl shadow-xl shadow-primary/25 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-300 group">
-                  <Calculator className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-                  Get Instant Quote
-                </Button>
+                <Link to="/get-quote">
+                  <Button className="h-14 px-8 bg-primary hover:bg-primary-dark text-primary-foreground font-semibold text-lg rounded-xl shadow-xl shadow-primary/25 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-300 group w-full sm:w-auto">
+                    <Calculator className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+                    Get Instant Quote
+                  </Button>
+                </Link>
                 <a
                   href="tel:+16474174805"
                   className="h-14 px-6 bg-white/10 backdrop-blur-sm border border-white/25 rounded-xl flex items-center justify-center gap-3 text-white hover:bg-white/20 transition-all group"
